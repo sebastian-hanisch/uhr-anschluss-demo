@@ -4,7 +4,7 @@
 T = 60                      # Takt in Minuten
 N_STOPS = 20                # Haltestellen im synthetischen Netz
 MAX_LINE_LENGTH = 6         # höchstens so viele Halte je Linie
-TURN_MIN = 4                # kürzeste Standzeit an einem Endpunkt (min); dort ändert die Demo nichts (Aufteilung: eine spätere Demo dieser Linie)
+TURN_MIN = 4                # kürzeste Standzeit an einem Endpunkt (min); dort ändert die Demo nichts (Aufteilung: Fall-Demo taktfahrplan-demo)
 DEFAULT_DWELL = 2           # Haltezeit an Zwischenhalten (min)
 DEFAULT_TRANSFER_MIN = 3    # Mindest-Umsteigezeit (min)
 MIN_TRANSFERS = 3           # ein Seed gilt erst mit mindestens so vielen Umsteigeverbindungen als gültig (build_valid_instance)

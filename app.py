@@ -346,10 +346,10 @@ st.markdown(
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
 | **Synthetische Netze** des Generators der Fall-Demo (20 Haltestellen, bis zu 6 Halte je Linie), ein Regelsatz: Takt {C.T}, Mindestzeit {C.DEFAULT_TRANSFER_MIN}, Halt {C.DEFAULT_DWELL} | Die Zahlen sind Messungen an diesen Netzen, keine Aussagen über reale Netze; andere Regelsätze liegen nur in den Reglern *Haltezeit* und *Mindestzeit* vor. | – |
-| **Haltezeit nur als Umsteigezeit** | Eine längere Haltezeit verlängert die Fahrzeit der Durchfahrenden; die Demo rechnet das nicht ein. Der Netz-Effekt von 3 statt 2 min Haltezeit (Experiment 4) betrifft die Umsteigezeit allein; was die längere Haltezeit den Durchfahrenden kostet, ist nicht gemessen. | eine spätere Demo dieser Linie |
-| **Standard-Aufteilung der Wende-Standzeit** | Bei freier Aufteilung liegt die kleinste gefundene Untergrenze je Hin/Rück-Paar bei {E.fmt(spl['lb_free'][0], 2)} statt {E.fmt(spl['lb_std'][0], 2)} min (Experiment 5, obere Schranke des wahren Minimums); ob LB2 dann die nächste Schranke ist, ist nicht gemessen. | eine spätere Demo dieser Linie (Takt suchen) |
+| **Haltezeit nur als Umsteigezeit** | Eine längere Haltezeit verlängert die Fahrzeit der Durchfahrenden; die Demo rechnet das nicht ein. Der Netz-Effekt von 3 statt 2 min Haltezeit (Experiment 4) betrifft die Umsteigezeit allein; was die längere Haltezeit den Durchfahrenden kostet, ist nicht gemessen. | Haltezeit-Spielraum (nur exaktes Modell) in der Fall-Demo [taktfahrplan-demo](https://github.com/sebastian-hanisch/taktfahrplan-demo); auch dort zählt die Zielgröße nur die Umsteiger |
+| **Standard-Aufteilung der Wende-Standzeit** | Bei freier Aufteilung liegt die kleinste gefundene Untergrenze je Hin/Rück-Paar bei {E.fmt(spl['lb_free'][0], 2)} statt {E.fmt(spl['lb_std'][0], 2)} min (Experiment 5, obere Schranke des wahren Minimums); ob LB2 dann die nächste Schranke ist, ist nicht gemessen. | Aufteilung der Standzeit bei der Suche: Fall-Demo [taktfahrplan-demo](https://github.com/sebastian-hanisch/taktfahrplan-demo) |
 | **Phasen-Optimum aus einer Lokalsuche** | Die Lokalsuche ist kein Beweis; im Vergleich mit CP-SAT lag sie in {cps['a_ls_worse']} von {cps['a_n']} Netzen über dem Fund (Experiment 3). Der Knopf in Schritt 3 prüft ein Netz exakt. | – |
-| **Kreise über drei und mehr Linien** | Der Kreis-Rest (Optimum minus LB2) wird hier gemessen, aber nicht über eine Kreisbasis erklärt. | eine spätere Demo dieser Linie (Kreise und Spannung) |
+| **Kreise über drei und mehr Linien** | Der Kreis-Rest (Optimum minus LB2) wird hier gemessen, aber nicht über eine Kreisbasis erklärt. | [kreisbasis-demo](https://github.com/sebastian-hanisch/kreisbasis-demo): Kreisgleichungen und Kreisbasen (den Rest OPT − LB2 erklärt auch sie nicht) |
 | **Anschlüsse ohne Zugfolge und Zusatzzug** | Mindest-Zugfolge, Zusatzzüge und Fahrzeugumlauf fehlen. | Fall-Demo taktfahrplan-demo |
 """
 )
@@ -420,12 +420,12 @@ $$c_{=} = (2h - 2m) \bmod T$$
 
 $$\mathrm{LB}_2 = \sum_{\{A,B\}} \min_{u} f_{AB}(u) \;\le\; \mathrm{OPT}$$
 
-*Satz (Wald).* Ist der Liniengraph (Kanten = Linienpaare mit Umstiegen) ein Wald, ist $\mathrm{OPT} = \mathrm{LB}_2$: Man wählt je Komponente eine Wurzel mit Versatz $0$ und setzt jedes Kind auf Elternversatz plus $\arg\min_u f_{AB}(u)$;
-jede Kante liegt dann auf ihrem Minimum, die Kosten sind $\mathrm{LB}_2$. Bei Kreisen kann ein Kind nicht jede seiner Kanten auf das Minimum setzen; der Rest $\mathrm{OPT} - \mathrm{LB}_2$ ist das, was die Kreise kosten.
+*Satz (Wald).* Ist der Liniengraph (Kanten = Linienpaare mit Umstiegen) ein Wald, ist $\mathrm{OPT} = \mathrm{LB}_2$: Man wählt je Komponente eine Wurzel mit Versatz $0$ und setzt jedes Kind so, dass $u = o_B - o_A$ das Minimum von $f_{AB}$ ist (Elternversatz plus $\arg\min_u f_{AB}(u)$, wenn das Kind $B$ ist, sonst minus);
+jede Kante liegt dann auf ihrem Minimum, die Kosten sind $\mathrm{LB}_2$. Bei Kreisen lassen sich die Minima nicht immer zugleich erreichen; dann bleibt ein Rest $\mathrm{OPT} - \mathrm{LB}_2$.
 
 **Zufall.** Bei gleichverteiltem Versatz ist $(d - a - m) \bmod T$ gleichverteilt auf $0, \dots, T-1$, also $\mathbb{E}[x] = m + (T-1)/2$.
 
-**Verfahren und Literatur.** Das Modell ist das *Periodic Event Scheduling Problem* (PESP); Quellen und die Suche nach Fahrplänen am Netz stehen in der Fall-Demo taktfahrplan-demo.
+**Verfahren und Literatur.** Das Modell ist eine Form des *Periodic Event Scheduling Problem* (PESP), eingeführt von Serafini und Ukovich 1989 (zitiert nach C. Liebchen und R. H. Möhring, „The Modeling Power of the Periodic Event Scheduling Problem: Railway Timetables – and Beyond“, TU Berlin, Preprint 2004/20). Die Suche nach Fahrplänen am Netz steht in der Fall-Demo taktfahrplan-demo.
 Die Aussagen oben sind Messungen und Beweise für das hier definierte Modell.
         """
     )

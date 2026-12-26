@@ -42,7 +42,7 @@ Alle Zahlen stehen in `data/uan_results.json` (Messreihe, Haltezeit 2 min, Minde
 | Frage | Befund |
 |---|---|
 | Gilt die Formel? | An 600 Netzen und 25 568 Hin/Rück-Paaren (Vollaufzählung aller 60 Versätze über die Fahrplantafel): **0 Abweichungen** von „kleinste Summe = 2·3 + c“, von der Zwei-Werte-Regel, von der Zahl c + 1 der Versätze auf dem kleineren Wert und von der Schleifenzeit-Formel. |
-| Mittlere Wartezeit bei zufälligem Versatz? | Satz: *m* + (*T* − 1)/2 = 3 + 59/2 = **32,5 min**; die Mittelung über alle 60 Versätze trifft das per Konstruktion in 600 von 600 Netzen, die Gegenprobe mit 300 Ziehungen je Netz liegt zwischen 31,79 und 33,28 min. |
+| Mittlere Wartezeit bei zufälligem Versatz? | Satz: *m* + (*T* − 1)/2 = 3 + 59/2 = **32,5 min**; die Mittelung über alle 60 Versätze trifft das per Konstruktion in 600 von 600 Netzen, in der Gegenprobe mit 300 Ziehungen je Netz liegen die Netzmittel zwischen 31,79 und 33,28 min. |
 | Wie verteilt sich c? | Zehnerklassen 16,2 / 15,9 / 16,1 / 17,1 / 18,3 / 16,5 %; Mittel 29,9 min; c = 0 in 1,7 % der Paare. Ein zufälliger Versatz liegt im Mittel über die Paare bei 51,5 % der Versätze auf dem kleineren Wert. |
 | Wie viel des Aufschlags erklärt die Paar-Untergrenze? | **71,4 ± 0,8 %** des Aufschlags, den das Phasen-Optimum über der Mindestzeit hat ((LB − 3) / (Optimum − 3); gegen den Zufalls-Aufschlag von 29,5 min wären es 50,3 %); je Linienzahl 70,9 / 71,4 / 69,5 / 71,4 / 73,9 % (3, 5, 6, 8, 10 Linien): nicht monoton, Spanne 4,4 Prozentpunkte bei einer Block-Streuung bis 2,8 Prozentpunkten. Das Phasen-Optimum erreicht die Paar-Untergrenze in 1 von 600 Netzen: sie ist ein Boden, kein Fahrplan. |
 | Und die Untergrenze je Linienpaar? | Zufall 32,50 → Phasen-Optimum **23,92 ± 0,34**; LB 17,85 ± 0,19; LB2 **22,94 ± 0,33**. LB2 erklärt **95,3 ± 0,2 %** des Aufschlags des (per Lokalsuche gefundenen) Phasen-Optimums über der Mindestzeit (gegen den Zufalls-Aufschlag 67,6 %), bei 3 Linien 98,8 %, bei 10 Linien 92,5 % (fallend mit der Linienzahl). |
@@ -79,7 +79,7 @@ Alle Zahlen stehen in `data/uan_results.json` (Messreihe, Haltezeit 2 min, Minde
 - **Das Phasen-Optimum ist der Wert einer Lokalsuche**, kein Beweis; gegen CP-SAT lag sie in 2 von 30 Netzen über dem Fund (die Größe der Abweichung ist laufabhängig). Bei 8 und 10 Linien bewies CP-SAT im Zeitlimit nicht jedes Netz.
 - **Spiegel-Satz:** bewiesen nur für Zwischenhalte beider Linien und Haltezeit < Mindestzeit; für Haltezeit ≥ Mindestzeit sind die Gut-Mengen in allen gemessenen Fällen überlappend, das ist ein Messbefund.
 - **Kreisrang erklärt den Kreis-Rest nur schwach** (H6); über alle Netze steckt in r = +0,51 der Größeneffekt der Linienzahl.
-- Die Aussagen sind Messungen und Beweise für das hier definierte Modell, **keine Literaturaussagen**: Quellen zum Taktfahrplan (PESP) stehen in der Fall-Demo und sind hier nicht erneut an der Quelle geprüft.
+- Die Aussagen sind Messungen und Beweise für das hier definierte Modell, **keine Literaturaussagen**. Das Modell ist eine Form des Periodic Event Scheduling Problem (PESP), eingeführt von Serafini und Ukovich 1989 (zitiert nach C. Liebchen und R. H. Möhring, „The Modeling Power of the Periodic Event Scheduling Problem: Railway Timetables – and Beyond“, TU Berlin, Preprint 2004/20).
 
 ## Verifikation
 
@@ -122,7 +122,7 @@ Alle Zahlen stehen in `data/uan_results.json` (Messreihe, Haltezeit 2 min, Minde
 - **Versatz-Regler am echten Netz, Zugfolge, Zusatzzüge, Suche nach Fahrplänen:** stehen in der Fall-Demo taktfahrplan-demo; hier wird erklärt, nicht gesucht.
 - **Aufteilung der Wende-Standzeit** als Regler: nur als Brücke gemessen (Experiment 5), nicht als Teil des Netzmodells.
 - **Fahrzeitverlängerung durch längere Haltezeiten** und Fahrzeugumlauf: nicht modelliert.
-- **Kreise über drei und mehr Linien über eine Kreisbasis:** der Kreis-Rest wird gemessen, aber nicht erklärt; das ist Sache einer späteren Demo dieser Linie.
+- **Kreise über drei und mehr Linien über eine Kreisbasis:** der Kreis-Rest wird gemessen, aber nicht erklärt. Kreisgleichungen und Kreisbasen behandelt [kreisbasis-demo](https://github.com/sebastian-hanisch/kreisbasis-demo); den Rest OPT − LB2 erklärt auch sie nicht.
 - **Unmögliche Pläne (Aperiodik-Vorstufe „Plan unmöglich, wenn …“):** gehört zu einer anderen Demo der Reihe und wird hier nicht wiederholt.
 - **Echtdaten** und Aussagen über reale Netze.
 
